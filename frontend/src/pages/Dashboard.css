@@ -1,0 +1,474 @@
+/* =========================================
+   DASHBOARD EXTRA SECTIONS
+   ========================================= */
+
+.growth-card {
+    min-height: 390px;
+}
+
+.growth-chart {
+    width: 100%;
+    height: 270px;
+    margin-top: 25px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    padding: 10px 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.growth-column {
+    height: 100%;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    max-width: 90px;
+}
+
+.growth-bar-wrapper {
+    width: 100%;
+    height: 220px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.growth-bar {
+    width: 48px;
+    min-height: 20px;
+
+    background: var(--olive);
+
+    border-radius: 9px 9px 3px 3px;
+
+    position: relative;
+
+    transition: height 0.4s ease;
+}
+
+.growth-bar span {
+    position: absolute;
+
+    top: -25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--text);
+}
+
+.growth-month {
+    margin-top: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   STUDENT MILESTONES
+   ========================================= */
+
+.milestones-card {
+    min-height: 390px;
+}
+
+.milestone-list {
+    margin-top: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 19px;
+}
+
+.milestone-item {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--text);
+}
+
+.milestone-item svg {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+}
+
+.milestone-completed {
+    color: var(--olive);
+}
+
+.milestone-pending {
+    color: #aeb5a7;
+}
+
+
+/* =========================================
+   PLACEMENT READINESS
+   ========================================= */
+
+.placement-card {
+    width: 100%;
+
+    margin-top: 22px;
+
+    min-height: 300px;
+}
+
+.placement-status {
+    padding: 8px 16px;
+
+    border-radius: 20px;
+
+    background: var(--olive-light);
+    color: var(--olive-dark);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.placement-content {
+    width: 100%;
+
+    margin-top: 30px;
+
+    display: grid;
+
+    grid-template-columns: 230px minmax(0, 1fr);
+
+    align-items: center;
+
+    column-gap: 55px;
+}
+
+
+/* =========================================
+   READINESS CIRCLE
+   ========================================= */
+
+.readiness-circle {
+    width: 180px;
+    height: 180px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(var(--olive) 0deg 281deg,
+            #e8ece4 281deg 360deg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.readiness-inner {
+    width: 136px;
+    height: 136px;
+
+    border-radius: 50%;
+
+    background: var(--white);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.readiness-inner strong {
+    font-size: 31px;
+
+    color: var(--olive-dark);
+}
+
+.readiness-inner span {
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   PLACEMENT SKILLS
+   ========================================= */
+
+.placement-skills {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 21px;
+}
+
+.placement-skill {
+    width: 100%;
+}
+
+.placement-skill-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+}
+
+.placement-skill-header span {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--text);
+}
+
+.placement-skill-header strong {
+    font-size: 14px;
+
+    color: var(--olive-dark);
+}
+
+.progress-background {
+    width: 100%;
+    height: 9px;
+
+    overflow: hidden;
+
+    background: #e8ece4;
+
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: var(--olive);
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================
+   UPCOMING TASKS
+   ========================================= */
+
+.upcoming-card {
+    width: 100%;
+
+    margin-top: 22px;
+}
+
+.task-list {
+    width: 100%;
+
+    margin-top: 18px;
+}
+
+.task-item {
+    width: 100%;
+
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 2px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item svg {
+    flex-shrink: 0;
+
+    color: var(--olive);
+}
+
+.task-item div {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.task-item strong {
+    font-size: 14px;
+
+    color: var(--text);
+}
+
+.task-item span {
+    font-size: 13px;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   QUICK LINKS
+   ========================================= */
+
+.quick-links-card {
+    width: 100%;
+
+    margin-top: 22px;
+}
+
+.quick-links-grid {
+    width: 100%;
+
+    margin-top: 20px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 16px;
+}
+
+.quick-link {
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 17px;
+
+    background: var(--cream);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.quick-link:hover {
+    transform: translateY(-2px);
+
+    border-color: #c8d3b8;
+}
+
+.quick-link-icon {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    border-radius: 11px;
+
+    background: var(--olive-light);
+    color: var(--olive-dark);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-link strong {
+    display: block;
+
+    font-size: 13px;
+
+    margin-bottom: 4px;
+}
+
+.quick-link span {
+    display: block;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1100px) {
+
+    .placement-content {
+        grid-template-columns: 200px minmax(0, 1fr);
+
+        column-gap: 30px;
+    }
+
+    .quick-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .growth-chart {
+        padding: 10px 5px 0;
+
+        gap: 5px;
+    }
+
+    .growth-bar {
+        width: 32px;
+    }
+
+    .placement-content {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .placement-skills {
+        width: 100%;
+    }
+
+    .quick-links-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-item div {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 4px;
+    }
+}

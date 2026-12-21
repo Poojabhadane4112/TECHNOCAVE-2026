@@ -7,22 +7,25 @@ import {
   Target,
   ArrowUpRight,
   Sparkles,
-  CalendarDays,
-  Link,
-  UserRound,
-  FolderPlus,
-  FileText,
-  CheckCircle2,
 } from "lucide-react";
+
+import "./Dashboard.css";
 
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import StatCard from "../components/StatCard";
 import CompetencyCard from "../components/CompetencyCard";
 
-function Dashboard() {
-  const [darkMode, setDarkMode] = useState(false);
+import GrowthChart from "../components/GrowthChart";
+import PlacementReadiness from "../components/PlacementReadiness";
+import StudentMilestones from "../components/StudentMilestones";
+import UpcomingTasks from "../components/UpcomingTasks";
+import QuickLinks from "../components/QuickLinks";
 
+function Dashboard() {
+
+  const [darkMode, setDarkMode] = useState(false);
+  
   return (
     <div className={`dashboard-layout ${darkMode ? "dark-mode" : ""}`}>
 
@@ -31,16 +34,17 @@ function Dashboard() {
       <main className="main-content">
 
         <Topbar
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
+            darkMode={darkMode}
+            setDarkMode={setDarkMode}
         />
 
         <div className="dashboard-container">
 
-          {/* Welcome Section */}
+          {/* Welcome */}
           <section className="welcome-section">
 
             <div>
+
               <h1>Welcome!</h1>
 
               <p className="welcome-text">
@@ -52,6 +56,7 @@ function Dashboard() {
                 Continue Building
                 <ArrowUpRight size={18} />
               </button>
+
             </div>
 
             <div className="welcome-decoration">
@@ -69,7 +74,6 @@ function Dashboard() {
               value="78/100"
               subtitle="You're doing great!"
               icon={<Target size={21} />}
-              className="score-card"
             />
 
             <StatCard
@@ -96,11 +100,10 @@ function Dashboard() {
           </section>
 
 
-          {/* Main Dashboard Grid */}
+          {/* Competency + AI Insights */}
           <section className="dashboard-grid">
 
-
-            {/* Competency Overview */}
+            {/* Competency */}
             <div className="dashboard-card competency-card">
 
               <div className="card-heading">
@@ -162,7 +165,7 @@ function Dashboard() {
                 </div>
 
                 <span className="insight-label">
-                 <h3> Your Progress</h3>
+                  AI INSIGHTS
                 </span>
 
               </div>
@@ -184,137 +187,29 @@ function Dashboard() {
 
             </div>
 
-
-            {/* Upcoming Tasks */}
-            <div className="dashboard-card upcoming-card">
-
-              <div className="card-heading">
-
-                <div>
-                  <h2>Upcoming Tasks</h2>
-
-                  <p>
-                    Stay on track with your goals
-                  </p>
-                </div>
-
-                <CalendarDays size={21} />
-
-              </div>
+          </section>
 
 
-              <div className="task-list">
+          {/* Growth + Milestones */}
+          <section className="dashboard-grid">
 
-                <div className="task-item">
-                  <CheckCircle2 size={20} />
-                  <div>
-                    <strong>Add new project</strong>
-                    <span>Today</span>
-                  </div>
-                </div>
+            <GrowthChart />
 
-                <div className="task-item">
-                  <CheckCircle2 size={20} />
-                  <div>
-                    <strong>Update skills</strong>
-                    <span>Tomorrow</span>
-                  </div>
-                </div>
-
-                <div className="task-item">
-                  <CheckCircle2 size={20} />
-                  <div>
-                    <strong>Upload certificate</strong>
-                    <span>3 Sep</span>
-                  </div>
-                </div>
-
-                <div className="task-item">
-                  <CheckCircle2 size={20} />
-                  <div>
-                    <strong>Complete profile</strong>
-                    <span>This week</span>
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
-
+            <StudentMilestones />
 
           </section>
+
+
+          {/* Placement Readiness */}
+          <PlacementReadiness />
+
+
+          {/* Upcoming Tasks */}
+          <UpcomingTasks />
 
 
           {/* Quick Links */}
-          <section className="dashboard-card quick-links-card">
-
-            <div className="card-heading">
-
-              <div>
-                <h2>Quick Links</h2>
-
-                <p>
-                  Jump directly to important areas
-                </p>
-              </div>
-
-              <Link size={21} />
-
-            </div>
-
-
-            <div className="quick-links-grid">
-
-              <div className="quick-link">
-                <div className="quick-link-icon">
-                  <UserRound size={20} />
-                </div>
-
-                <div>
-                  <strong>Update Profile</strong>
-                  <span>Keep your information current</span>
-                </div>
-              </div>
-
-
-              <div className="quick-link">
-                <div className="quick-link-icon">
-                  <FolderPlus size={20} />
-                </div>
-
-                <div>
-                  <strong>Add Project</strong>
-                  <span>Showcase your work</span>
-                </div>
-              </div>
-
-
-              <div className="quick-link">
-                <div className="quick-link-icon">
-                  <Sparkles size={20} />
-                </div>
-
-                <div>
-                  <strong>Explore Insights</strong>
-                  <span>Get personalized recommendations</span>
-                </div>
-              </div>
-
-
-              <div className="quick-link">
-                <div className="quick-link-icon">
-                  <FileText size={20} />
-                </div>
-
-                <div>
-                  <strong>Download Report</strong>
-                  <span>Generate your profile report</span>
-                </div>
-              </div>
-
-            </div>
-
-          </section>
+          <QuickLinks />
 
 
           {/* Recent Activity */}
@@ -323,11 +218,13 @@ function Dashboard() {
             <div className="card-heading">
 
               <div>
+
                 <h2>Recent Activity</h2>
 
                 <p>
                   Latest updates to your profile
                 </p>
+
               </div>
 
               <button className="view-button">
@@ -346,13 +243,20 @@ function Dashboard() {
                 </div>
 
                 <div>
-                  <strong>Profile updated</strong>
+
+                  <strong>
+                    Profile updated
+                  </strong>
+
                   <p>
                     Personal information was updated
                   </p>
+
                 </div>
 
-                <span>Today</span>
+                <span>
+                  Today
+                </span>
 
               </div>
 
@@ -364,13 +268,20 @@ function Dashboard() {
                 </div>
 
                 <div>
-                  <strong>New project added</strong>
+
+                  <strong>
+                    New project added
+                  </strong>
+
                   <p>
                     Smart Student Competency System
                   </p>
+
                 </div>
 
-                <span>2 days ago</span>
+                <span>
+                  2 days ago
+                </span>
 
               </div>
 
@@ -382,13 +293,20 @@ function Dashboard() {
                 </div>
 
                 <div>
-                  <strong>Skill updated</strong>
+
+                  <strong>
+                    Skill updated
+                  </strong>
+
                   <p>
                     Java proficiency added to profile
                   </p>
+
                 </div>
 
-                <span>5 days ago</span>
+                <span>
+                  5 days ago
+                </span>
 
               </div>
 

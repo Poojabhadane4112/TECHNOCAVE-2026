@@ -1,0 +1,516 @@
+/* =========================================
+   PROFILE PAGE
+   ========================================= */
+
+.profile-page {
+    min-height: 100vh;
+
+    padding: 32px 34px 60px;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   PROFILE HEADER
+   ========================================= */
+
+.profile-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 28px 30px;
+
+    margin-bottom: 24px;
+
+    box-shadow: var(--shadow);
+}
+
+.profile-header-content {
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+}
+
+.profile-icon {
+    width: 58px;
+    height: 58px;
+
+    min-width: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: var(--olive-light);
+
+    color: var(--olive-dark);
+}
+
+.profile-label {
+    color: var(--olive);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.profile-header h1 {
+    font-size: 28px;
+
+    color: var(--text);
+
+    margin-bottom: 6px;
+}
+
+.profile-header-content p:not(.profile-label) {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   PROFILE PROGRESS
+   ========================================= */
+
+.profile-progress {
+    width: 230px;
+
+    min-width: 230px;
+}
+
+.profile-progress span {
+    display: block;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    margin-bottom: 4px;
+}
+
+.profile-progress strong {
+    display: block;
+
+    color: var(--olive-dark);
+
+    font-size: 25px;
+
+    margin-bottom: 8px;
+}
+
+.profile-progress-bg {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #e8ece4;
+
+    border-radius: 20px;
+}
+
+.profile-progress-fill {
+    height: 100%;
+
+    background: var(--olive);
+
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   FORM CARD
+   ========================================= */
+
+.academic-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.form-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 28px 30px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   FORM SECTION HEADING
+   ========================================= */
+
+.form-section-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding-bottom: 22px;
+
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section-icon {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--olive-light);
+
+    color: var(--olive-dark);
+}
+
+.form-section-heading h2 {
+    font-size: 18px;
+
+    color: var(--text);
+
+    margin-bottom: 4px;
+}
+
+.form-section-heading p {
+    font-size: 13px;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   FORM GRID
+   ========================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 24px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   LABELS
+   ========================================= */
+
+.form-group label {
+    font-size: 13px;
+
+    font-weight: 650;
+
+    color: var(--text);
+}
+
+.form-group label span {
+    color: #c75b4b;
+
+    margin-left: 3px;
+}
+
+
+/* =========================================
+   INPUTS
+   ========================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--cream);
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.form-group input,
+.form-group select {
+    height: 46px;
+
+    padding: 0 14px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+
+    padding: 13px 14px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9aa096;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--olive);
+
+    background: var(--white);
+
+    box-shadow: 0 0 0 3px rgba(79, 99, 56, 0.10);
+}
+
+.form-group small {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   FORM ACTIONS
+   ========================================= */
+
+.form-actions {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding-top: 5px;
+}
+
+.save-message {
+    margin-right: auto;
+
+    color: var(--olive-dark);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.cancel-button,
+.save-button {
+    height: 44px;
+
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    font-weight: 650;
+}
+
+.cancel-button {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    color: var(--text-secondary);
+}
+
+.cancel-button:hover {
+    border-color: #cbd4c1;
+}
+
+.save-button {
+    background: var(--olive);
+
+    color: white;
+}
+
+.save-button:hover {
+    background: var(--olive-dark);
+}
+
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+.dark-mode .profile-header,
+.dark-mode .form-card {
+    background: var(--white);
+}
+
+.dark-mode .form-group input,
+.dark-mode .form-group select,
+.dark-mode .form-group textarea {
+    background: #20271e;
+
+    border-color: #394333;
+
+    color: var(--text);
+}
+
+.dark-mode .form-group input:focus,
+.dark-mode .form-group select:focus,
+.dark-mode .form-group textarea:focus {
+    background: #252d23;
+}
+
+.dark-mode .cancel-button {
+    background: var(--white);
+
+    color: var(--text);
+}
+
+.dark-mode .profile-progress-bg {
+    background: #30382d;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 850px) {
+
+    .profile-page {
+        padding: 22px 18px 45px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .profile-progress {
+        width: 100%;
+
+        min-width: 0;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .save-message {
+        width: 100%;
+
+        margin-right: 0;
+
+        margin-bottom: 5px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .profile-header,
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .profile-header-content {
+        align-items: flex-start;
+    }
+
+    .profile-icon {
+        width: 48px;
+        height: 48px;
+
+        min-width: 48px;
+    }
+
+    .profile-header h1 {
+        font-size: 23px;
+    }
+
+    .form-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+    .cancel-button,
+    .save-button {
+        width: 100%;
+    }
+}
