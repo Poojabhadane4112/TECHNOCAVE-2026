@@ -4,12 +4,13 @@
 
 .profile-page {
     min-height: 100vh;
-
     padding: 32px 34px 60px;
-
     max-width: 1500px;
-
     margin: 0 auto;
+}
+
+.profile-page-inner {
+    width: 100%;
 }
 
 

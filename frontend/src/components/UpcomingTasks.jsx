@@ -1,76 +1,46 @@
-import {
-  CalendarDays,
-  Circle,
-} from "lucide-react";
+import { CalendarDays, CheckCircle2, Circle } from "lucide-react";
+import { useStudent } from "../context/StudentContext";
 
 function UpcomingTasks() {
-
-  const tasks = [
-    {
-      title: "Add new project",
-      date: "Today",
-    },
-    {
-      title: "Update skills",
-      date: "Tomorrow",
-    },
-    {
-      title: "Upload certificate",
-      date: "3 Sep",
-    },
-    {
-      title: "Complete profile",
-      date: "This week",
-    },
-  ];
+  const { state, toggleTask } = useStudent();
 
   return (
     <div className="dashboard-card upcoming-card">
-
       <div className="card-heading">
-
         <div>
           <h2>Upcoming Tasks</h2>
-
-          <p>
-            Stay on track with your goals
-          </p>
+          <p>Stay on track with your goals</p>
         </div>
 
         <CalendarDays size={21} />
-
       </div>
 
-
       <div className="task-list">
-
-        {tasks.map((task) => (
-
-          <div
+        {state.tasks.map((task) => (
+          <button
+            type="button"
             className="task-item"
-            key={task.title}
+            key={task.id}
+            onClick={() => toggleTask(task.id)}
+            style={{ background: "transparent", width: "100%", textAlign: "left" }}
           >
-
-            <Circle size={18} />
+            {task.done ? <CheckCircle2 size={18} /> : <Circle size={18} />}
 
             <div>
-
-              <strong>
+              <strong
+                style={{
+                  textDecoration: task.done ? "line-through" : "none",
+                  color: task.done ? "var(--text-secondary)" : "var(--text)",
+                }}
+              >
                 {task.title}
               </strong>
 
-              <span>
-                {task.date}
-              </span>
-
+              <span>{task.done ? "Completed" : task.date}</span>
             </div>
-
-          </div>
-
+          </button>
         ))}
-
       </div>
-
     </div>
   );
 }

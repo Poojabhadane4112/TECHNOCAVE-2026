@@ -1,75 +1,49 @@
+import { Link } from "react-router-dom";
 import { CheckCircle2, Circle } from "lucide-react";
+import { useStudent } from "../context/StudentContext";
 
 function StudentMilestones() {
-
-  const milestones = [
-    {
-      title: "First Hackathon",
-      completed: true,
-    },
-    {
-      title: "Java Certification",
-      completed: true,
-    },
-    {
-      title: "5 Projects Completed",
-      completed: true,
-    },
-    {
-      title: "10 Projects",
-      completed: false,
-    },
-    {
-      title: "Internship",
-      completed: false,
-    },
-  ];
+  const { state, toggleMilestone } = useStudent();
 
   return (
     <div className="dashboard-card milestones-card">
-
       <div className="card-heading">
-
         <div>
           <h2>Student Milestones</h2>
-
-          <p>
-            Your achievements and goals
-          </p>
+          <p>Your achievements and goals</p>
         </div>
 
-        <button className="view-button">
+        <Link to="/achievements" className="view-button">
           View All →
-        </button>
-
+        </Link>
       </div>
 
-
       <div className="milestone-list">
-
-        {milestones.map((milestone) => (
-
-          <div
+        {state.milestones.slice(0, 5).map((milestone) => (
+          <button
+            type="button"
             className="milestone-item"
-            key={milestone.title}
+            key={milestone.id}
+            onClick={() => toggleMilestone(milestone.id)}
+            style={{ background: "transparent", textAlign: "left" }}
           >
-
             {milestone.completed ? (
               <CheckCircle2 className="milestone-completed" />
             ) : (
               <Circle className="milestone-pending" />
             )}
 
-            <span>
+            <span
+              style={{
+                textDecoration: milestone.completed ? "line-through" : "none",
+                color: milestone.completed ? "var(--text-secondary)" : "var(--text)",
+              }}
+            >
               {milestone.title}
             </span>
-
-          </div>
-
+          </button>
         ))}
-
       </div>
-
     </div>
   );
 }
